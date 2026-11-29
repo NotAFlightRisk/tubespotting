@@ -31,6 +31,9 @@ const kindOf = (severity: number) =>
 /** How worried you should be */
 export const tone = (severity: number): Tone => kindOf(severity).tone;
 
+/** Where a code comes in KINDS, so the lower the worse */
+export const rank = (severity: number) => KINDS.indexOf(kindOf(severity));
+
 /** The DLR and trams go by their names alone, not as a line */
 const alone = (line: Line): line is Line & { mode: 'dlr' | 'tram' } =>
   line.mode === 'dlr' || line.mode === 'tram';

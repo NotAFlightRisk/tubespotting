@@ -262,7 +262,7 @@ describe('lastStation', () => {
 
 describe('readStatus', () => {
   it('keeps the worst status per line and tidies the reason', () => {
-    const [status, ...rest] = readStatus([
+    const [status, minor, special, ...rest] = readStatus([
       {
         id: 'northern',
         lineStatuses: [
@@ -274,9 +274,24 @@ describe('readStatus', () => {
           }
         ]
       },
+      {
+        id: 'bakerloo',
+        lineStatuses: [
+          { statusSeverity: 9, statusSeverityDescription: 'Minor Delays' },
+          { statusSeverity: 16, statusSeverityDescription: 'Not Running' }
+        ]
+      },
+      {
+        id: 'circle',
+        lineStatuses: [
+          { statusSeverity: 0, statusSeverityDescription: 'Special Service' },
+          { statusSeverity: 6, statusSeverityDescription: 'Severe Delays' }
+        ]
+      },
       { id: 'london-cable-car', lineStatuses: [] }
     ]);
     expect(rest).toEqual([]);
+    expect([minor.status, special.status]).toEqual(['Not Running', 'Severe Delays']);
     expect(status).toEqual({
       id: 'northern',
       severity: 6,

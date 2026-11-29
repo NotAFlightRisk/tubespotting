@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { timetableDay } from '#lib/station/london.js';
 import { placeNotices } from '#lib/station/notices.js';
 
 const LIFT =
@@ -44,5 +45,16 @@ describe('placeNotices', () => {
         [`District Line: ${delays}`, 'Minor delays due to train cancellations.', null]
       )
     ).toEqual([lift]);
+  });
+});
+
+describe('timetableDay', () => {
+  const dayAt = (time: string) => timetableDay(Date.parse(time));
+
+  it("stays on the night before's trains until four in the morning, London time", () => {
+    expect(dayAt('2026-11-29T00:20:00+00:00')).toBe(5);
+    expect(dayAt('2026-11-30T00:20:00+00:00')).toBe(6);
+    expect(dayAt('2026-11-29T04:00:00+00:00')).toBe(6);
+    expect(dayAt('2026-07-05T00:20:00+01:00')).toBe(5);
   });
 });

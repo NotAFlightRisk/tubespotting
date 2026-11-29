@@ -10,10 +10,14 @@
   const LABELLED = [6, 9, 12, 15, 18, 21];
   // how far off the usual for the hour, out of 100 for the busiest, before it's worth a mention
   const MARGIN = 10;
+  // the server keeps TfL's count this long anyway
+  const RECOUNT = 2 * 60_000;
 
   // which day it is in London is only known once it's open, so nothing's shown until then
   let today = $state<{ day: number; hour: number } | null>(null);
   let day = $state(0);
+  // kept between asks, so the line under the chart doesn't blink each time
+  let counted = $state<{ slug: string; now: number | null } | null>(null);
 
   const hours = $derived(busy[day]);
   const peak = $derived(hours.indexOf(Math.max(...hours)));
@@ -23,18 +27,36 @@
       .then((res) => (res.ok ? res.json() : null))
       .catch(() => null);
 
-  // asked for once it's open, and again for another station's page
-  const counted = $derived(today && countNow(slug));
-
-  function compare(now: number | null) {
-    if (now === null || !today) return null;
+  const compared = $derived.by(() => {
+    if (!today || day !== today.day || counted?.slug !== slug || counted.now === null) return null;
     const usual = busy[today.day][today.hour];
+    const now = counted.now;
     return now > usual + MARGIN ? 'busier' : now < usual - MARGIN ? 'quieter' : 'usual';
+  });
+
+  // a page left open moves on with the hour, and with the day unless you've picked another
+  function catchUp() {
+    const following = !today || day === today.day;
+    today = londonNow();
+    if (following) day = today.day;
   }
 
   onMount(() => {
-    today = londonNow();
-    day = today.day;
+    catchUp();
+    // resting while it's out of sight, like the live feed
+    const timer = setInterval(() => document.hidden || catchUp(), RECOUNT);
+    return () => clearInterval(timer);
+  });
+
+  // asked again each time it catches up, and for another station's page
+  $effect(() => {
+    if (!today) return;
+    const station = slug;
+    let wanted = true;
+    countNow(station).then((now) => {
+      if (wanted) counted = { slug: station, now };
+    });
+    return () => (wanted = false);
   });
 </script>
 
@@ -44,14 +66,11 @@
     {#if today}
       <p>{t.station.busiest(hour(peak))}</p>
       <p class="live" aria-live="polite">
-        {#await counted then now}
-          {@const compared = day === today.day && compare(now)}
-          {#if compared}
-            <span data-tone={compared === 'busier' ? 'warn' : 'good'}>
-              {t.station.crowding[compared]}
-            </span>
-          {/if}
-        {/await}
+        {#if compared}
+          <span data-tone={compared === 'busier' ? 'warn' : 'good'}>
+            {t.station.crowding[compared]}
+          </span>
+        {/if}
       </p>
       <ol aria-hidden="true">
         {#each hours as level, h (h)}

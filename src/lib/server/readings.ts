@@ -8,6 +8,7 @@ import {
   stations,
   travelTime
 } from '#lib/network.js';
+import { rank } from '#lib/status.js';
 import type { Closure, LineStatus, Stop, TrainReading } from '#lib/types.js';
 
 export interface Prediction {
@@ -375,7 +376,7 @@ export const readStatus = (raw: RawStatus[]): LineStatus[] =>
   raw.flatMap((line) => {
     if (!isLineId(line.id)) return [];
     const worst = [...(line.lineStatuses ?? [])].sort(
-      (a, b) => a.statusSeverity - b.statusSeverity
+      (a, b) => rank(a.statusSeverity) - rank(b.statusSeverity)
     )[0];
     const closed = closedOn(line.id, line.lineStatuses ?? []);
     return [

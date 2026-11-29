@@ -71,9 +71,13 @@ export class Live {
     }
     if (this.#polling) this.#wait();
     // outside the try, so a bug in here gets reported rather than passed off as the network
-    if (snapshot && (!this.snapshot || snapshot.at > this.snapshot.at)) {
+    if (!snapshot) return;
+    if (!this.snapshot || snapshot.at > this.snapshot.at) {
       this.fleet.update(snapshot);
       this.snapshot = snapshot;
+    } else if (snapshot.stale && snapshot.at === this.snapshot.at) {
+      // TfL's dropped out, so the same trains carry on, with any status that did get through
+      this.snapshot = { ...this.snapshot, stale: true, status: snapshot.status };
     }
   }
 

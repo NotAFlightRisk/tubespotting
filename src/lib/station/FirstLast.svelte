@@ -4,7 +4,7 @@
   import { colourOf, lineById, type LineId } from '#lib/lines.js';
   import type { Service, TrainTimes } from '#lib/types.js';
   import DayHeading from './DayHeading.svelte';
-  import { londonNow } from './london.js';
+  import { timetableDay } from './london.js';
 
   let { trains }: { trains: TrainTimes } = $props();
 
@@ -21,7 +21,7 @@
   }
 
   onMount(() => {
-    day = londonNow().day;
+    day = timetableDay();
     ready = true;
   });
 </script>
