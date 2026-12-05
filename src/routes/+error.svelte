@@ -2,6 +2,7 @@
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { t } from '#lib/i18n/i18n.svelte.js';
+  import { name } from '#lib/meta.js';
   import { track } from '#lib/plausible.js';
 
   const lost = $derived(page.status === 404);
@@ -10,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>{lost ? t.error.lost : t.error.broken} · tubespotting</title>
+  <title>{lost ? t.error.lost : t.error.broken} | {name}</title>
 </svelte:head>
 
 <main class="lost">

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/i18n.svelte.js';
   import { LINES, type LineId } from '#lib/lines.js';
-  import { places } from '#lib/network.js';
+  import { places, simplify } from '#lib/network.js';
   import { lineName } from '#lib/status.js';
   import Icon from './Icon.svelte';
 
@@ -53,13 +53,6 @@
   let query = $state('');
   let active = $state(0);
 
-  const simplify = (text: string) =>
-    text
-      .toLowerCase()
-      .replace(/&/g, ' and ')
-      .replace(/['’]/g, '')
-      .replace(/[^a-z0-9]+/g, ' ')
-      .trim();
   const results = $derived.by(() => {
     const wanted = simplify(query);
     if (!wanted) return [];

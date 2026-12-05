@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Rebuilds src/lib/data/network.json from TfL, plus track shapes and the Thames from OpenStreetMap.
-// With --tube-map it only lays the tube map out again, over the network already there
+// Rebuilds network.json from TfL and OpenStreetMap, or just the tube map with --tube-map
 import { readFile, writeFile } from 'node:fs/promises';
 import { distance, project, round } from './geo.mjs';
 import { thames, trackShapes, UA } from './osm.mjs';

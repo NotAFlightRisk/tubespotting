@@ -52,8 +52,7 @@
       live.snapshot?.status.map((s) => s.reason) ?? []
     )
   );
-  // with a column to spare, notices and closures go at the top of it, not in a long line over both;
-  // they only ever arrive after the page has opened, so the server never has to guess
+  // notices and closures top the spare column on wide screens, and they only turn up after load
   const wide = new MediaQuery('min-width: 960px');
 
   function onpick(tap: Tap) {

@@ -26,11 +26,6 @@ export const project = (lon: number, lat: number): Point => ({
   y: (ORIGIN.lat - lat) * KY
 });
 
-export const unproject = ({ x, y }: Point) => ({
-  lon: x / KX + ORIGIN.lon,
-  lat: ORIGIN.lat - y / KY
-});
-
 export const distance = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.y - a.y);
 
 /** Metres along a run of stations, straight from each to the next */
@@ -61,6 +56,15 @@ export const stations: Station[] = data.stations.map((s, index) => ({
 }));
 
 export const stationById = new Map(stations.map((s) => [s.id, s]));
+
+/** A name pared down for matching, so St. Paul's, st pauls and ST PAULS agree */
+export const simplify = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 
 interface LineData {
   id: LineId;

@@ -1,6 +1,4 @@
-// Where TfL's standard tube map puts things, in grid steps east and south of its top left corner,
-// 20 to each of its index squares. Every junction, end of the line and interchange is here, along
-// with any stop the printed map spaces unevenly; schematic.mjs spreads the rest along the track.
+// TfL's tube map in grid steps from its top left, 20 a square, with schematic.mjs filling gaps
 
 /** Grid points by station name, or by id where stations sharing a name are drawn apart */
 export const PLACES = {

@@ -235,8 +235,7 @@
     return { ...focus, previous: fading.from, fade: 1 - (1 - progress) ** 3 };
   };
 
-  // switching maps folds one into the other round the station in the middle, zooming as it
-  // goes so the same stations stay in view
+  // switching maps folds one into the other round the middle, keeping the same stations in view
   type Pin = { station: number; at: Point; zoom: [number, number] };
   let morph = {
     from: layouts.geographic,

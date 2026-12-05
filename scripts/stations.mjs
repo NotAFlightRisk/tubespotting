@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-// Rebuilds src/lib/server/stations.json from TfL: what each station has, how busy it usually gets
-// through the week and its first and last trains, for the station pages.
-// Run it after `npm run network`
+// Rebuilds stations.json from TfL for the station pages, so run it after `npm run network`
 import { readFile, writeFile } from 'node:fs/promises';
 import { tfl } from './network.mjs';
 import { trainTimes } from './timetables.mjs';
@@ -85,8 +83,7 @@ async function main() {
     console.log(`facts: ${Math.min(i + BATCH, ids.length)} of ${ids.length}`);
   }
 
-  // crowding comes by station, so a place takes the first of its stations TfL counts, and keeps
-  // which and its busiest hour, to put that station's live count on the same scale
+  // crowding comes by station, so a place keeps its first counted one and that one's busiest hour
   const busy = {};
   const crowding = {};
   for (const [id, members] of places) {

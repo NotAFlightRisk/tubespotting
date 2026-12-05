@@ -127,8 +127,7 @@ function marksFor(shown: Set<LineId>): Marks {
       )
   );
 
-  // a place gets one label, from whichever of its stations are on show, and in their order, as
-  // that settles which of two names gets a spot they both want
+  // each place gets one label, sorted by station so two names after one spot know who wins
   const labelGroups = places
     .map(({ name, members }) => {
       const on = members.filter((m) => lines[m.index].length);

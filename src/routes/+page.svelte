@@ -33,6 +33,7 @@
 
   const wide = new MediaQuery('min-width: 960px');
   const NEARBY_KM = 3;
+  const PANEL_WIDTH = 380;
   const TUBE = linesIn(['tube']);
 
   let selection = $state<Selection>(null);
@@ -62,7 +63,7 @@
   // the sheet takes a moment to measure, so fly-tos assume it's open at full height
   const inset = $derived(
     wide.current
-      ? { left: 380, bottom: 0 }
+      ? { left: PANEL_WIDTH, bottom: 0 }
       : {
           left: 0,
           bottom: selection ? Math.max(panelHeight, Math.round(innerHeight * 0.58)) : panelHeight
@@ -237,7 +238,7 @@
 
 <Head title="{name} | {t.title}" {description} data={[website]} />
 
-<div class="app" class:open={selection !== null}>
+<div class="app" class:open={selection !== null} style:--panel-width="{PANEL_WIDTH}px">
   <TubeMap
     bind:this={map}
     bind:level={zoom}

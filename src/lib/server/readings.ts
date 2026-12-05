@@ -4,6 +4,7 @@ import {
   lineGraph,
   pair,
   pathBetween,
+  simplify,
   stationById,
   stations,
   travelTime
@@ -45,14 +46,6 @@ export const cleanName = (name: string) =>
     .replace(/(\s+(?:Underground|Rail|DLR) Station|\s+Tram Stop|-Underground)$/i, '')
     .replace(/\s*\((?:London|for [^)]*)\)|\s+ELL$/i, '')
     .replace(/\s*\((?:[^)]*(?:line|bakerloo|central|dist|h&c|circle))[^)]*\)/i, '')
-    .trim();
-
-const simplify = (name: string) =>
-  name
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
 const byName = new Map<string, number[]>();

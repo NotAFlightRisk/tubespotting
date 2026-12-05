@@ -96,8 +96,7 @@ export function diagram(line: LineId): Diagram {
   }
   const drawn = new Set<number>();
 
-  // the longest way on through stations not drawn yet, ending where it meets a drawn one again;
-  // every way gets tried, which is quick as even the DLR is very nearly a tree
+  // the longest way on through undrawn stations, which is quick as the DLR's nearly a tree
   function furthest(path: number[]): number[] {
     let best = path;
     for (const next of graph.get(path.at(-1)!) ?? []) {

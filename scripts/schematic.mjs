@@ -1,6 +1,4 @@
-// A tube map of the network, laid out like TfL's own. Stations sit where tube-map.mjs puts them, on
-// a grid of 45° steps, and each run of track between them is routed across that grid in turn. Once a
-// grid edge is used no other line can take it, so lines never overlap.
+// Lays out TfL's tube map on a 45° grid, where lines only share an edge if there's no other way
 import { distance, project } from './geo.mjs';
 import { PLACES, THAMES, VIA } from './tube-map.mjs';
 
