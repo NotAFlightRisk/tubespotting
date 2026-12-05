@@ -368,7 +368,7 @@
   </aside>
 
   <div class="controls floating" style:--lift="{inset.bottom}px">
-    {#if notice}<p class="notice" role="status">{notice}</p>{/if}
+    <p class="notice" role="status">{notice}</p>
     <MapButtons onzoom={(by) => map.zoomBy(by)} />
     <button type="button" aria-label={t.page.locate} onclick={locate}>
       <Icon name="locate" />
@@ -503,6 +503,10 @@
     background: var(--text);
     color: var(--paper);
     font-size: 13px;
+
+    &:empty {
+      display: none;
+    }
   }
 
   /* fits the buttons beside the name at 320px */

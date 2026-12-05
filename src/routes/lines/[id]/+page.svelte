@@ -179,7 +179,7 @@
 
     dd {
       margin: 0;
-      font: 22px/1.2 var(--font-display);
+      font: 600 22px/1.2 var(--font-ui);
       font-variant-numeric: tabular-nums;
     }
   }
