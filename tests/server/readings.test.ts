@@ -205,6 +205,18 @@ describe('readTrains', () => {
       });
     const arriving = [dlr('940GZZDLCYP', 60, 'Beckton'), dlr('940GZZDLGAL', 180, 'Beckton')];
 
+    it('uses the station name for an all-capitals TfL destination', () => {
+      const [train] = read([
+        call('940GZZDLLDP', 60, {
+          lineId: 'dlr',
+          vehicleId: '',
+          destinationName: 'ALL SAINTS',
+          currentLocation: ''
+        })
+      ]);
+      expect(train.to).toBe('All Saints');
+    });
+
     it('drops a train leaving the end of the line that one arriving has time to become', () => {
       const trains = read([...arriving, dlr('940GZZDLBEC', 540, 'Tower Gateway')]);
       expect(trains.map((train) => train.to)).toEqual(['Beckton']);

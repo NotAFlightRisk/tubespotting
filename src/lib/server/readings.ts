@@ -192,7 +192,9 @@ function toReading(
   platforms: Platforms
 ): TrainReading {
   const where = calls[0].prediction.currentLocation?.trim() ?? '';
-  const to = calls.map((c) => destinationOf(c.prediction)).find(Boolean) ?? '';
+  const named = calls.map((c) => destinationOf(c.prediction)).find(Boolean) ?? '';
+  const dest = named ? stationNamed(named, line) : null;
+  const to = dest !== null && named === named.toUpperCase() ? stations[dest].name : named;
   // nearly at a station it has no call for, which beats guessing from a far-off one
   const nearing = /^Approaching (.+)$/i.exec(where);
   const ahead = nearing ? stationNamed(nearing[1], line) : null;
@@ -200,7 +202,7 @@ function toReading(
     id,
     line,
     to,
-    dest: to ? stationNamed(to, line) : null,
+    dest,
     where,
     from: lastStation(where, line) ?? (ahead === calls[0].station ? null : ahead),
     stops: calls.map((c): Stop => [c.station, c.eta, platforms.index(c.platform)])
