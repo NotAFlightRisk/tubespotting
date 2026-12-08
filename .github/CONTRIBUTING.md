@@ -46,17 +46,17 @@ Don't worry about getting it perfect first time, we're happy to help get it over
 
 We use [Conventional Commits](https://www.conventionalcommits.org/), and the release notes are generated from them, so it does matter:
 
+```
 feat: add support for custom timeouts
 fix: handle empty response from upstream
 docs: clarify the deployment steps
+```
 
-Types are `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci` and `chore`.
-
-Breaking changes get a `!` (like `feat!:`) plus a BREAKING CHANGE: footer.
+Types are `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `build`, `ci` and `chore`. Breaking changes get a `!` (like `feat!:`) plus a `BREAKING CHANGE:` footer.
 
 ---
 
-## What we look for
+### What we look for
 
 - The change does one thing, and does it clearly
 - Tests pass, and new behaviour has new tests
@@ -65,20 +65,14 @@ Breaking changes get a `!` (like `feat!:`) plus a BREAKING CHANGE: footer.
 
 ---
 
-## Translations
+### Translations
 
-Everything the app says lives in `src/lib/i18n/messages`, one file per language, with `en.ts` as the source the rest follow.
+Everything the app says lives in [`src/lib/i18n/messages`](../src/lib/i18n/messages), one file per language, with `en.ts` as the source the rest follow. Line, station and platform names, and TfL's own status text, stay as TfL writes them.
 
-Line, station and platform names, and TfL's own status text, stay as TfL writes them.
-
-To add a language, copy `en.ts` to `<code>.ts`, translate it, and add the language to LOCALES in `src/lib/i18n/locales.ts`.
-
-Counts take the plural forms your language needs ( `one`, `few`, `many`, `other`...), with # for the number.
-
-`npm run check` and `npm test` will catch a missing key, form or placeholder.
+To add a language, copy `en.ts` to `<code>.ts`, translate it, and add the language to `LOCALES` in [`src/lib/i18n/locales.ts`](../src/lib/i18n/locales.ts). Counts take the plural forms your language needs (`one`, `few`, `many`, `other`...), with `#` for the number. `npm run check` and `npm test` will catch a missing key, form or placeholder.
 
 ---
 
 ## Licensing
 
-By contributing, you agree that your work is licensed under the MIT License that covers this project.
+By contributing, you agree that your work is licensed under the [MIT License](../LICENSE) that covers this project.
