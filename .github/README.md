@@ -74,10 +74,10 @@ Follow the [Development](#development) steps, then `npm run build` and `npm star
 
 ## Configuration
 
-No config is needed, but adding a TFL_API_KEY is reccomended to raise the rate-limits.
+No config is needed, but adding a TFL_APP_KEY is recommended to raise the rate-limits.
 
 <details>
-<summary>Optional environmental variables</summary>
+<summary>Optional environment variables</summary>
 
 | Variable                  | What it does                                                                                                           |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
