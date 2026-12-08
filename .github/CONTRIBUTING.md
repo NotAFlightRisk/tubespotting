@@ -38,7 +38,7 @@ There's a bit more detail in the [Development](./README.md#development) section 
 5. **Run `npm run check`, `npm run format:check` and `npm test`** before you push.
 6. **Open the PR**, fill in the template, and link the issue it closes.
 
-Dont worry about getting it perfect first time, we're happy to help get it over the line.
+Don't worry about getting it perfect first time, we're happy to help get it over the line.
 
 ---
 
