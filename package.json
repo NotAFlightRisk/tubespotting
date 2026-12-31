@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@fontsource/doto": "^6.0.0",
-    "@fontsource/hammersmith-one": "^5.3.1",
+    "@fontsource/hammersmith-one": "^6.0.0",
     "@sentry/browser": "^11.29.0",
     "@sentry/vite-plugin": "^11.29.0",
     "@sveltejs/adapter-cloudflare": "^8.0.2",
