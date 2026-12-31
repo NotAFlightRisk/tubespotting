@@ -1,4 +1,4 @@
-import woff from '@fontsource/hammersmith-one/files/hammersmith-one-latin-400-normal.woff?inline';
+import woff from '@fontsource/hammersmith-one/files/hammersmith-one-latin-400-normal.woff2?inline';
 import satori from 'satori';
 import sharp from 'sharp';
 import { diagram, ends } from '#lib/line/diagram.js';
