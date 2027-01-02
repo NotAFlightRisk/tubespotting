@@ -332,7 +332,10 @@
     };
     watchDensity();
     flyTo(START(size.width >= 600), 1, true);
-    document.fonts?.load('12px "Hammersmith One"').then(() => (dirty = true));
+    document.fonts?.load('12px "Hammersmith One"').then(
+      () => (dirty = true),
+      () => {}
+    );
 
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
